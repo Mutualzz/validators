@@ -8,6 +8,7 @@ export const messagesGetQuery = z.object({
   around: zSnowflake.optional(),
   before: zSnowflake.optional(),
   after: zSnowflake.optional(),
+  includeBlocked: z.stringbool().optional(),
   limit: zLimit(50, 100),
 });
 

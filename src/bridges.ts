@@ -196,3 +196,31 @@ export const bridgeKnownPlayersQuery = bridgeMembersListQuery.extend({
     .transform((value) => value === "true")
     .catch(false),
 });
+
+export const MAX_BAN_COMMAND = 200;
+
+export const BAN_COMMAND_PATTERN =
+  /^(?:[a-z0-9_.-]+:)?(?:ban|tempban|pardon|unban|ipban|banip|ban-ip|tempbanip|pardon-ip|unbanip|ipunban)(?:\s|$)/i;
+
+export const bridgeBanCommand = z
+  .string()
+  .trim()
+  .min(1)
+  .max(MAX_BAN_COMMAND)
+  .refine((command) => !/[\p{Cc}§]/u.test(command), {
+    error: "The command can't contain control characters or §",
+  })
+  .refine((command) => command.includes("{name}"), {
+    error: "The command must contain {name}",
+  })
+  .refine((command) => BAN_COMMAND_PATTERN.test(command), {
+    error: "The command must start with a ban or unban command",
+  });
+
+export const bridgeServerSettingsPatch = z.object({
+  inventorySync: z.boolean().optional(),
+  remoteModeration: z.boolean().optional(),
+  remoteInventoryEdit: z.boolean().optional(),
+  banCommand: bridgeBanCommand.optional(),
+  unbanCommand: bridgeBanCommand.optional(),
+});

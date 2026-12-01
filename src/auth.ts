@@ -148,11 +148,13 @@ export const validateResetPassword = z
 export const validateDiscordExchange = z.object({
   code: z.string().trim().min(1),
   state: z.string().trim().min(1),
+  verifier: z.string().trim().min(1).max(128).optional(),
 });
 
 export const validateDiscordComplete = z
     .object({
         pendingId: z.string().trim().min(1),
+        verifier: z.string().trim().min(1).max(128).optional(),
         username: z
             .string()
             .min(2)

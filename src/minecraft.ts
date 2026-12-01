@@ -1,5 +1,5 @@
 import z from "zod";
-import { MAX_SERVER_ID } from "./bridges";
+import { MAX_SERVER_ID, bridgeServerSettingsPatch } from "./bridges";
 
 export const MAX_MINECRAFT_CHAT = 2000;
 export const MAX_MINECRAFT_NAME = 32;
@@ -29,8 +29,26 @@ const textureKey = z.string().regex(/^[a-z0-9_]{1,64}$/);
 export const minecraftIdentifyData = z.object({
   token: z.string().min(1).max(512),
   serverId: z.string().min(1).max(MAX_SERVER_ID),
-  remoteModeration: z.boolean().catch(false),
-  remoteInventoryEdit: z.boolean().catch(false),
+});
+
+export const MINECRAFT_SETUP_SERVER_ID = /^[a-z0-9_-]{1,64}$/;
+
+export const minecraftSetupCode = z
+  .string()
+  .trim()
+  .transform((code) => code.toUpperCase())
+  .pipe(z.string().regex(/^[A-Z0-9]{6}$/, "Invalid code"));
+
+export const minecraftSetupData = z.object({
+  code: minecraftSetupCode.optional(),
+  serverId: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(
+      MINECRAFT_SETUP_SERVER_ID,
+      "serverId must be letters, numbers, _ or -",
+    ),
 });
 
 export const minecraftChatData = z.object({
@@ -129,6 +147,11 @@ export const minecraftAudioControl = z.object({
   t: z.literal("voice_state"),
   selfMute: z.boolean().catch(false),
   selfDeaf: z.boolean().catch(false),
+});
+
+export const minecraftSettingsUpdateData = z.object({
+  requestId: z.string().min(1).max(64),
+  settings: bridgeServerSettingsPatch,
 });
 
 export const minecraftModerationResultData = z.object({

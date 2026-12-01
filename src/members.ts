@@ -7,8 +7,9 @@ export const validateMembersGetAllParams = z.object({
 });
 
 export const validateMembersGetAllQuery = z.object({
-    limit: z
+    limit: z.coerce
         .number({ error: "Invalid limit" })
+        .int({ error: "Invalid limit" })
         .min(10, {
             error: "You can request minimum of 10",
         })

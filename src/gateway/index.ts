@@ -12,3 +12,8 @@ export * from "./notifications";
 export * from "./mentions";
 export * from "./spaceMemberProfile";
 export * from "./discordImport";
+export * from "./bridgeSetup";
+export * from "./staffSpaces";
+export * from "./staffRecords";
+export * from "./spaceVanity";
+export * from "./onboarding";

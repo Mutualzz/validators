@@ -3,6 +3,34 @@ import { snowflake } from "./reusables/snowflake";
 import { emailRegex } from "./regexes";
 import { sanitizeDisplayText } from "./utils";
 
+const reservedVanityCodes = new Set([
+    "admin",
+    "api",
+    "app",
+    "discover",
+    "invite",
+    "login",
+    "mutualzz",
+    "official",
+    "register",
+    "settings",
+    "staff",
+    "support",
+]);
+
+export const vanityCodeFormat = z
+    .string()
+    .trim()
+    .toLowerCase()
+    .min(3, { error: "Vanity code must be at least 3 characters long" })
+    .max(32, { error: "Vanity code must be at most 32 characters long" })
+    .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, {
+        error: "Vanity code can only use letters, numbers and single hyphens",
+    });
+
+export const isReservedVanityCode = (code: string) =>
+    reservedVanityCodes.has(code);
+
 export const validateSpaceCreate = z.object({
     name: z
         .string()
@@ -95,4 +123,18 @@ export const validateSpaceUpdate = z.object({
         .nullable()
         .optional()
         .transform((val) => (val === "" ? null : val)),
+
+    vanityCode: z
+        .preprocess(
+            (value) => (value === "" ? null : value),
+            vanityCodeFormat.nullable().optional(),
+        )
+        .optional(),
+
+    vanityChannelId: z
+        .preprocess(
+            (value) => (value === "" ? null : value),
+            snowflake("Invalid channel ID").nullable().optional(),
+        )
+        .optional(),
 });

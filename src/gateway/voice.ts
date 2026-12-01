@@ -8,6 +8,8 @@ export const gatewayVoiceStateUpdatePayload = z.object({
   channelId: zSnowflake.nullish(),
   selfMute: zFlag,
   selfDeaf: zFlag,
+  selfVideo: zFlag,
+  selfStream: zFlag,
   refreshRtc: zFlag,
   client: z
     .enum(["desktop", "mobile", "web", "minecraft"])

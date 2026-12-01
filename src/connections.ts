@@ -3,6 +3,7 @@ import z from "zod";
 // A blank or invalid returnTo falls back to the default redirect in the controller
 export const oauthStartBody = z.object({
   returnTo: z.string().trim().min(1).max(2048).optional().catch(undefined),
+  verify: z.boolean().optional().catch(undefined),
 });
 
 export const connectionOAuthCompleteBody = z.object(
@@ -11,6 +12,7 @@ export const connectionOAuthCompleteBody = z.object(
     provider: z.string().optional().catch(undefined),
     state: z.string().min(1, { error: "Missing code or state" }),
     code: z.string().optional().catch(undefined),
+    verifier: z.string().max(128).optional().catch(undefined),
     iss: z.string().optional().catch(undefined),
     // Non-string values are dropped
     openid: z

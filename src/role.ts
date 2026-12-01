@@ -7,6 +7,13 @@ export const validateRoleParams = z.object({
     roleId: snowflake("Invalid role ID"),
 });
 
+export const ROLE_MEMBERS_PAGE_SIZE = 50;
+
+export const validateRoleMembersQuery = z.object({
+    q: z.string().trim().max(32).optional(),
+    offset: z.coerce.number().int().min(0).max(1_000_000).default(0),
+});
+
 export const validateRoleUpdate = z.object({
     name: z
         .string({ error: "Invalid role name" })
