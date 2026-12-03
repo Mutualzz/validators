@@ -206,7 +206,8 @@ const discordImportSelection = z.array(snowflake()).max(1000).optional();
 
 export const validateDiscordImportExecute = z.object({
     guildId: snowflake(),
-    spaceName: z.string().trim().min(1).max(100),
+    spaceName: z.string().trim().min(1).max(100).optional(),
+    targetSpaceId: snowflake().optional(),
     channelIds: discordImportSelection,
     roleIds: discordImportSelection,
     emojiIds: discordImportSelection,
