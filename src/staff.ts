@@ -192,7 +192,10 @@ export const validateStaffProfileUpdateBody = z
 const semverString = z
   .string()
   .trim()
-  .regex(/^\d+\.\d+\.\d+$/, "Version must be semver (e.g. 1.2.3)");
+  .regex(
+    /^\d+\.\d+\.\d+(-[0-9A-Za-z.-]+)?$/,
+    "Version must be semver (e.g. 1.2.3)",
+  );
 
 export const validateStaffCreateChangelogBody = z
   .object({
@@ -217,11 +220,17 @@ export const validateStaffCreateChangelogBody = z
       }),
     imageUrl: z.string().trim().url("Invalid image URL").nullable().optional(),
     desktopVersion: semverString.nullable().optional(),
+    desktopRustVersion: semverString.nullable().optional(),
     mobileVersion: semverString.nullable().optional(),
   })
-  .refine((val) => !!val.desktopVersion || !!val.mobileVersion, {
-    message: "Provide a desktopVersion and/or mobileVersion",
-  });
+  .refine(
+    (val) =>
+      !!val.desktopVersion || !!val.desktopRustVersion || !!val.mobileVersion,
+    {
+      message:
+        "Provide a desktopVersion, desktopRustVersion and/or mobileVersion",
+    },
+  );
 
 export const validateStaffChangelogParams = z.object({
   changelogId: snowflake("Invalid changelog ID"),
