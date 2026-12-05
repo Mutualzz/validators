@@ -8,6 +8,8 @@ export const reportTargetTypes = [
     "comment",
     "user",
     "space",
+    "theme",
+    "font",
 ] as const;
 
 export const reportReasons = [
@@ -18,6 +20,7 @@ export const reportReasons = [
     "self_harm",
     "impersonation",
     "misinformation",
+    "copyright",
     "other",
 ] as const;
 

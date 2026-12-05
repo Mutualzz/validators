@@ -324,6 +324,10 @@ const mobileProfileBlockBase = z.object({
     "quote",
     "draw",
     "sticker",
+    "countdown",
+    "gallery",
+    "nowPlaying",
+    "embed",
   ]),
   size: z.enum(["s", "m", "l"]),
   order: z.number().int().min(0),
@@ -334,6 +338,8 @@ const mobileProfileBlockBase = z.object({
     .max(48, "Corner radius must be at most 48px")
     .optional(),
   backgroundColor: profileBackgroundColor,
+  visibility: profileBlockBase.shape.visibility,
+  appearance: profileBlockBase.shape.appearance,
 });
 
 const mobileProfileHeaderBlock = mobileProfileBlockBase.extend({
@@ -452,6 +458,29 @@ const mobileProfileStickerBlock = mobileProfileBlockBase.extend({
   expressionId: z.string().trim().min(1).max(128),
 });
 
+const mobileProfileCountdownBlock = mobileProfileBlockBase.extend({
+  type: z.literal("countdown"),
+  targetAt: profileCountdownBlock.shape.targetAt,
+  title: profileCountdownBlock.shape.title,
+});
+
+const mobileProfileGalleryBlock = mobileProfileBlockBase.extend({
+  type: z.literal("gallery"),
+  images: profileGalleryBlock.shape.images,
+  layout: profileGalleryBlock.shape.layout,
+});
+
+const mobileProfileNowPlayingBlock = mobileProfileBlockBase.extend({
+  type: z.literal("nowPlaying"),
+  hideWhenIdle: profileNowPlayingBlock.shape.hideWhenIdle,
+});
+
+const mobileProfileEmbedBlock = mobileProfileBlockBase.extend({
+  type: z.literal("embed"),
+  kind: profileEmbedBlock.shape.kind,
+  url: profileEmbedBlock.shape.url,
+});
+
 export const validateMobileProfileBlock = z.discriminatedUnion("type", [
   mobileProfileHeaderBlock,
   mobileProfileTextBlock,
@@ -466,6 +495,10 @@ export const validateMobileProfileBlock = z.discriminatedUnion("type", [
   mobileProfileQuoteBlock,
   mobileProfileDrawBlock,
   mobileProfileStickerBlock,
+  mobileProfileCountdownBlock,
+  mobileProfileGalleryBlock,
+  mobileProfileNowPlayingBlock,
+  mobileProfileEmbedBlock,
 ]);
 
 const assetRef = z

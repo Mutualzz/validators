@@ -146,3 +146,16 @@ export const validateSpaceThemeIdParams = z.object({
   spaceId: snowflake("Invalid space ID"),
   themeId: snowflake("Theme ID is required"),
 });
+
+export const validateThemeLibraryQuery = z.object({
+  query: z.string().trim().max(100).optional(),
+  type: z.enum(["light", "dark"]).optional(),
+  style: z.enum(["normal", "gradient"]).optional(),
+  sort: z.enum(["popular", "new"]).default("popular"),
+  limit: z.coerce.number().int().min(1).max(50).default(30),
+  offset: z.coerce.number().int().min(0).max(10_000).default(0),
+});
+
+export const validateThemeRemix = z.object({
+  spaceId: snowflake("Invalid space ID").optional(),
+});

@@ -197,6 +197,13 @@ const semverString = z
     "Version must be semver (e.g. 1.2.3)",
   );
 
+const emptyToNull = <Schema extends z.ZodType>(schema: Schema) =>
+  z.preprocess(
+    (value) =>
+      typeof value === "string" && value.trim() === "" ? null : value,
+    schema,
+  );
+
 export const validateStaffCreateChangelogBody = z
   .object({
     title: z
@@ -218,10 +225,12 @@ export const validateStaffCreateChangelogBody = z
       .refine((val) => val.length <= 10000, {
         message: "Body must be at most 10000 characters",
       }),
-    imageUrl: z.string().trim().url("Invalid image URL").nullable().optional(),
-    desktopVersion: semverString.nullable().optional(),
-    desktopRustVersion: semverString.nullable().optional(),
-    mobileVersion: semverString.nullable().optional(),
+    imageUrl: emptyToNull(
+      z.string().trim().url("Invalid image URL").nullable().optional(),
+    ),
+    desktopVersion: emptyToNull(semverString.nullable().optional()),
+    desktopRustVersion: emptyToNull(semverString.nullable().optional()),
+    mobileVersion: emptyToNull(semverString.nullable().optional()),
   })
   .refine(
     (val) =>

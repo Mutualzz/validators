@@ -7,6 +7,7 @@ import {
   spaceMemberOptionalText,
 } from "./gateway/spaceMemberProfile";
 import {
+  validateMobileProfileBlock,
   validateProfileBlock,
   validateProfileUpdate,
   validateProfileVersionDelete,
@@ -42,6 +43,11 @@ export const validateSpaceProfileUpdate = validateProfileUpdate
   })
   .extend({
     blocks: z.array(validateProfileBlock).max(100).nullable().optional(),
+    mobileBlocks: z
+      .array(validateMobileProfileBlock)
+      .max(100)
+      .nullable()
+      .optional(),
     nickname: spaceMemberOptionalText(SPACE_NICKNAME_MAX_LENGTH),
     bio: spaceMemberOptionalText(SPACE_BIO_MAX_LENGTH),
     pronouns: spaceMemberOptionalText(SPACE_PRONOUNS_MAX_LENGTH),

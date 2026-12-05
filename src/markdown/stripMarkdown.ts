@@ -29,6 +29,10 @@ export const stripMarkdown = (
       protect(code.trim()),
     )
     .replace(/`([^`\n]+)`/g, (_match, code: string) => protect(code))
+    .replace(/\\(?=https?:\/\/)/g, "")
+    .replace(/\\([!-/:-@[-`{-~])/g, (_match, character: string) =>
+      protect(character),
+    )
     .replace(/\|\|[\s\S]+?\|\|/g, SPOILER_REPLACEMENT)
     .replace(/\[([^\]\n]+)\]\((?:[^()\s]+)\)/g, "$1")
     .replace(urlRegex, (rawUrl, offset: number, text: string) => {
