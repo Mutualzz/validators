@@ -17,3 +17,4 @@ export * from "./staffSpaces";
 export * from "./staffRecords";
 export * from "./spaceVanity";
 export * from "./onboarding";
+export * from "./typing";

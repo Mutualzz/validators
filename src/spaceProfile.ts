@@ -39,6 +39,8 @@ export const validateSpaceProfileUpdate = validateProfileUpdate
     pageFontFamily: true,
     theme: true,
     displayNameStyle: true,
+    typingEmojis: true,
+    typingEmojiAnimation: true,
     badgeSettings: true,
   })
   .extend({

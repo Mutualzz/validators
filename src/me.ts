@@ -25,6 +25,7 @@ const clientPreferencesSchema = z
     gifAutoplay: z.boolean().optional(),
     revealAllSpoilers: z.boolean().optional(),
     showTypingIndicators: z.boolean().optional(),
+    showCustomTypingEmojis: z.boolean().optional(),
     sendTypingIndicators: z.boolean().optional(),
     replyWithMention: z.boolean().optional(),
     quickReactionEmojis: z.array(z.string()).optional(),

@@ -8,8 +8,10 @@ import {
   PROFILE_EMBED_KINDS,
   PROFILE_GALLERY_LAYOUTS,
   PROFILE_GALLERY_MAX_IMAGES,
+  TYPING_EMOJI_ANIMATIONS,
 } from "@mutualzz/types";
 import { z } from "zod";
+import { zSnowflake } from "./reusables/snowflake";
 import { validateFontFamily } from "./fonts";
 import { validateThemeCreate } from "./theme";
 import { sanitizeDisplayText, sanitizeMarkdownText } from "./utils";
@@ -61,6 +63,43 @@ const profileDisplayNameStyle = z
       .nullable()
       .optional(),
   })
+  .nullable()
+  .optional();
+
+const graphemeSegmenter = new Intl.Segmenter(undefined, {
+  granularity: "grapheme",
+});
+
+const emojiCharacter =
+  /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;
+
+export const isSingleEmoji = (value: string) => {
+  const graphemes = Array.from(graphemeSegmenter.segment(value));
+  return graphemes.length === 1 && emojiCharacter.test(value);
+};
+
+const typingEmojiSlot = z.discriminatedUnion("type", [
+  z.object({
+    type: z.literal("unicode"),
+    value: z
+      .string()
+      .min(1)
+      .max(32)
+      .refine(isSingleEmoji, "Must be a single emoji"),
+  }),
+  z.object({
+    type: z.literal("expression"),
+    id: zSnowflake,
+  }),
+]);
+
+export const profileTypingEmojis = z
+  .tuple([typingEmojiSlot, typingEmojiSlot, typingEmojiSlot])
+  .nullable()
+  .optional();
+
+export const profileTypingEmojiAnimation = z
+  .enum(TYPING_EMOJI_ANIMATIONS)
   .nullable()
   .optional();
 
@@ -556,6 +595,8 @@ export const validateProfileUpdate = z.object({
   pageFontFamily: validateFontFamily,
   theme: profileTheme,
   displayNameStyle: profileDisplayNameStyle,
+  typingEmojis: profileTypingEmojis,
+  typingEmojiAnimation: profileTypingEmojiAnimation,
   badgeSettings: profileBadgeSettings,
   blocks: z.array(validateProfileBlock).max(100).optional().default([]),
   mobileBlocks: z
