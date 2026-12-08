@@ -66,16 +66,18 @@ const profileDisplayNameStyle = z
   .nullable()
   .optional();
 
-const graphemeSegmenter = new Intl.Segmenter(undefined, {
-  granularity: "grapheme",
-});
+const graphemeSegmenter =
+  typeof Intl.Segmenter === "function"
+    ? new Intl.Segmenter(undefined, { granularity: "grapheme" })
+    : null;
 
 const emojiCharacter =
   /\p{Extended_Pictographic}|\p{Regional_Indicator}|\u20E3/u;
 
 export const isSingleEmoji = (value: string) => {
-  const graphemes = Array.from(graphemeSegmenter.segment(value));
-  return graphemes.length === 1 && emojiCharacter.test(value);
+  if (!emojiCharacter.test(value)) return false;
+  if (!graphemeSegmenter) return true;
+  return Array.from(graphemeSegmenter.segment(value)).length === 1;
 };
 
 const typingEmojiSlot = z.discriminatedUnion("type", [
