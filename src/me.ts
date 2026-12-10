@@ -34,6 +34,7 @@ const clientPreferencesSchema = z
     showStickerPicker: z.boolean().optional(),
     showMarkdownToolbar: z.boolean().optional(),
     reducedMotion: z.boolean().optional(),
+    cosmeticAnimation: z.enum(["always", "hover", "never"]).optional(),
     highContrast: z.boolean().optional(),
     defaultMemberListVisible: z.boolean().optional(),
   })

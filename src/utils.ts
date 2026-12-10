@@ -14,6 +14,30 @@ export const sanitizeDisplayText = (input: string) =>
         .trim()
         .replace(/\s{2,}/g, " ");
 
+const MARKDOWN_DISPLAY_TOKENS =
+    /<a?:[^:<>\s]+:\d+>|<@[!&]?\d+>|<#\d+>|<t:-?\d{1,13}(?::[tTdDfFR])?>/g;
+const INVISIBLE_CHARS = /[\u200B\u200C\uFEFF]/g;
+const UNSAFE_MARKDOWN_DISPLAY_CHARS = /[\u0000-\u001F\u007F<>]/g;
+
+export const sanitizeMarkdownDisplayText = (input: string) => {
+    const preserved: string[] = [];
+    const withPlaceholders = input.replace(MARKDOWN_DISPLAY_TOKENS, (match) => {
+        const index = preserved.length;
+        preserved.push(match);
+        return `\uE000TOKEN${index}\uE001`;
+    });
+
+    const cleaned = withPlaceholders
+        .replace(INVISIBLE_CHARS, "")
+        .replace(UNSAFE_MARKDOWN_DISPLAY_CHARS, "")
+        .trim()
+        .replace(/\s{2,}/g, " ");
+
+    return cleaned.replace(/\uE000TOKEN(\d+)\uE001/g, (_, index) => {
+        return preserved[Number(index)] ?? "";
+    });
+};
+
 export const sanitizeMarkdownText = (input: string) => {
     const preserved: string[] = [];
     const withPlaceholders = input.replace(/<a?:[^:]+:\d+>/g, (match) => {

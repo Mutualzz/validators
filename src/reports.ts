@@ -10,6 +10,7 @@ export const reportTargetTypes = [
     "space",
     "theme",
     "font",
+    "cosmetic",
 ] as const;
 
 export const reportReasons = [

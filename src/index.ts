@@ -3,6 +3,7 @@ export * from "./constants";
 export * from "./regexes";
 export * from "./fonts";
 export * from "./theme";
+export * from "./cosmetic";
 export * from "./utils";
 export * from "./markdownColor";
 export * from "./markdown";

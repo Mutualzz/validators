@@ -1,12 +1,12 @@
 import z from "zod";
 import { snowflake } from "./reusables/snowflake";
 import { emailRegex } from "./regexes";
-import { sanitizeDisplayText } from "./utils";
+import { sanitizeMarkdownDisplayText } from "./utils";
 
 const channelNameSchema = z
   .string()
   .trim()
-  .transform(sanitizeDisplayText)
+  .transform(sanitizeMarkdownDisplayText)
   .refine((val) => val.length >= 1, {
     message: "Channel name must be at least 1 characters long",
   })
@@ -22,7 +22,7 @@ export const CHANNEL_TOPIC_MAX_LENGTH = 1024;
 const channelTopicSchema = z
   .string()
   .trim()
-  .transform(sanitizeDisplayText)
+  .transform(sanitizeMarkdownDisplayText)
   .refine((val) => val.length <= CHANNEL_TOPIC_MAX_LENGTH, {
     message: `Topic cannot be longer than ${CHANNEL_TOPIC_MAX_LENGTH} characters`,
   })
