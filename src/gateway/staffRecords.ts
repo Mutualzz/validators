@@ -10,6 +10,7 @@ export const staffActionCategories = [
   "content",
   "reports",
   "changelogs",
+  "status",
 ] as const;
 
 export type StaffActionCategory = (typeof staffActionCategories)[number];

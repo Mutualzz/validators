@@ -37,6 +37,8 @@ const clientPreferencesSchema = z
     cosmeticAnimation: z.enum(["always", "hover", "never"]).optional(),
     highContrast: z.boolean().optional(),
     defaultMemberListVisible: z.boolean().optional(),
+    showRoleColorsInMessages: z.boolean().optional(),
+    showRoleIcons: z.boolean().optional(),
   })
   .partial();
 

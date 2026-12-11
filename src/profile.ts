@@ -8,6 +8,7 @@ import {
   PROFILE_EMBED_KINDS,
   PROFILE_GALLERY_LAYOUTS,
   PROFILE_GALLERY_MAX_IMAGES,
+  MAX_TYPING_TEXT_LENGTH,
   TYPING_EMOJI_ANIMATIONS,
 } from "@mutualzz/types";
 import { z } from "zod";
@@ -102,6 +103,14 @@ export const profileTypingEmojis = z
 
 export const profileTypingEmojiAnimation = z
   .enum(TYPING_EMOJI_ANIMATIONS)
+  .nullable()
+  .optional();
+
+export const profileTypingText = z
+  .string()
+  .transform((value) => sanitizeDisplayText(value.replace(/\s+/g, " ")))
+  .pipe(z.string().max(MAX_TYPING_TEXT_LENGTH))
+  .transform((value) => (value.length > 0 ? value : null))
   .nullable()
   .optional();
 
@@ -599,6 +608,7 @@ export const validateProfileUpdate = z.object({
   displayNameStyle: profileDisplayNameStyle,
   typingEmojis: profileTypingEmojis,
   typingEmojiAnimation: profileTypingEmojiAnimation,
+  typingText: profileTypingText,
   badgeSettings: profileBadgeSettings,
   blocks: z.array(validateProfileBlock).max(100).optional().default([]),
   mobileBlocks: z

@@ -101,6 +101,7 @@ export const validateCosmeticSpec = z.object({
     .max(COSMETIC_FRAME_MAX_CARD_RADIUS)
     .nullable()
     .optional(),
+  showOnProfilePage: z.boolean().nullable().optional(),
 });
 
 const cosmeticName = z

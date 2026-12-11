@@ -3,6 +3,7 @@ export * from "./applications";
 export * from "./attachments";
 export * from "./avatars";
 export * from "./channels";
+export * from "./roles";
 export * from "./defaultAvatars";
 export * from "./expressions";
 export * from "./external";

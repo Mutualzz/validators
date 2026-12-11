@@ -41,6 +41,7 @@ export const stripMarkdown = (
     });
 
   const stripped = replaceTokens(withoutCode, protect)
+    .replace(/\[anim=[^\]\n]+\]([\s\S]*?)\[\/anim\]/gi, "$1")
     .replace(/\[effect=[^\]\n]+\]([\s\S]*?)\[\/effect\]/gi, "$1")
     .replace(/\[color=[^\]\n]+\]([\s\S]*?)\[\/color\]/gi, "$1")
     .replace(/^[ \t]*(?:>[ \t]?)+/gm, "")

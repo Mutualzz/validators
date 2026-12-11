@@ -249,3 +249,59 @@ export const validateStaffChangelogsQuery = z.object({
   before: z.string().trim().optional(),
   limit: z.coerce.number().min(1).max(100).default(25),
 });
+
+const statusIncidentStatus = z.enum(
+  ["investigating", "identified", "monitoring", "resolved"],
+  { error: "Invalid incident status" },
+);
+
+const statusIncidentBody = z
+  .string({ error: "Message is required" })
+  .trim()
+  .refine((val) => val.length >= 1, { message: "Message is required" })
+  .refine((val) => val.length <= 2000, {
+    message: "Message must be at most 2000 characters",
+  });
+
+export const validateStaffStatusMaintenanceBody = z.object({
+  minutes: z.coerce
+    .number({ error: "Minutes are required" })
+    .int("Minutes must be a whole number")
+    .min(1, "Minutes must be at least 1")
+    .max(1440, "Minutes must be at most 1440"),
+  reason: emptyToNull(
+    z
+      .string()
+      .trim()
+      .max(200, "Reason must be at most 200 characters")
+      .nullable()
+      .optional(),
+  ),
+});
+
+export const validateStaffStatusIncidentBody = z.object({
+  title: z
+    .string({ error: "Title is required" })
+    .trim()
+    .transform(sanitizeDisplayText)
+    .refine((val) => val.length >= 1, { message: "Title is required" })
+    .refine((val) => val.length <= 120, {
+      message: "Title must be at most 120 characters",
+    }),
+  impact: z.enum(["minor", "major"], { error: "Invalid impact" }),
+  status: statusIncidentStatus,
+  body: statusIncidentBody,
+  monitorIds: z.array(z.string().trim().max(64)).max(32).default([]),
+});
+
+export const validateStaffStatusIncidentUpdateBody = z.object({
+  status: statusIncidentStatus,
+  body: statusIncidentBody,
+});
+
+export const validateStaffStatusIncidentParams = z.object({
+  incidentId: z.coerce
+    .number({ error: "Invalid incident ID" })
+    .int("Invalid incident ID")
+    .positive("Invalid incident ID"),
+});
