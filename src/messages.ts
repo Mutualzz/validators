@@ -22,6 +22,12 @@ export const validateMessageParamsModify = z.object({
   messageId: snowflake("Invalid Message ID"),
 });
 
+const attachmentFlags = z.preprocess((value) => {
+  if (value == null) return undefined;
+  const values = Array.isArray(value) ? value : [value];
+  return values.map((flag) => flag === true || flag === "true");
+}, z.array(z.boolean()).optional());
+
 export const validateMessageBodyPut = z.object({
   content: z
     .string()
@@ -45,15 +51,8 @@ export const validateMessageBodyPut = z.object({
     )
     .max(5)
     .optional(),
-  attachmentSpoilers: z
-    .preprocess(
-      (val) => {
-        if (val == null) return undefined;
-        const arr = Array.isArray(val) ? val : [val];
-        return arr.map((v) => v === true || v === "true");
-      },
-      z.array(z.boolean()).optional(),
-    ),
+  attachmentSpoilers: attachmentFlags,
+  attachmentNsfw: attachmentFlags,
 });
 
 export const validateScheduledMessageBodyPut = validateMessageBodyPut

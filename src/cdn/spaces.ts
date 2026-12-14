@@ -9,6 +9,15 @@ export const spacesGetIconParams = z.object({
   icon: z.string({ error: "Invalid icon hash" }),
 });
 
+export const spacesGetImageParams = z.object({
+  spaceId: snowflake("Invalid space ID"),
+  asset: z
+    .string({ error: "Invalid image hash" })
+    .regex(/^(a_)?[a-f0-9]{64}(\.[a-z0-9]+)?$/i, {
+      error: "Invalid image hash",
+    }),
+});
+
 export const spacesGetIconQuery = z.object({
   format: zFormat.optional(),
   size: zSize.optional(),

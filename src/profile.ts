@@ -81,7 +81,7 @@ export const isSingleEmoji = (value: string) => {
   return Array.from(graphemeSegmenter.segment(value)).length === 1;
 };
 
-const typingEmojiSlot = z.discriminatedUnion("type", [
+export const typingEmojiSlot = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("unicode"),
     value: z

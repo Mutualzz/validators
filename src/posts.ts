@@ -30,6 +30,7 @@ export const validatePostBodyPut = z.object({
     .trim()
     .optional(),
   scheduledFor: z.string({ error: "Invalid scheduled date" }).optional(),
+  nsfw: z.union([z.boolean(), z.stringbool()]).optional(),
   expressionIds: z
     .array(snowflake("Invalid expression ID"))
     .max(3, "You can only attach up to 3 stickers")
@@ -46,6 +47,7 @@ export const validatePostBodyPatch = z.object({
     .string({ error: "Invalid scheduled date" })
     .nullable()
     .optional(),
+  nsfw: z.boolean().optional(),
 });
 
 export const validatePostCommentParams = z.object({

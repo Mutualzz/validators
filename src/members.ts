@@ -26,10 +26,15 @@ export const validateMembersActionParams = z.object({
 
 export const validateMembersAddParams = validateMembersGetAllParams;
 
-export const validateMembersAddBody = z.object({
-    channelId: snowflake("Channel ID is required"),
-    code: z.string({ error: "Invitation code is required" }).trim(),
-});
+export const validateMembersAddBody = z.union([
+    z.object({
+        channelId: snowflake("Channel ID is required"),
+        code: z.string({ error: "Invitation code is required" }).trim(),
+    }),
+    z.object({
+        discovery: z.literal(true),
+    }),
+]);
 
 export const validateMembersRemoveMeParams = validateMembersAddParams;
 

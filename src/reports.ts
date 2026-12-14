@@ -22,6 +22,7 @@ export const reportReasons = [
     "impersonation",
     "misinformation",
     "copyright",
+    "child_safety",
     "other",
 ] as const;
 
@@ -62,6 +63,33 @@ export const validateStaffReportUpdateBody = z.object({
         error: "Invalid status",
     }),
 });
+
+const staffActionReason = z
+    .string()
+    .trim()
+    .transform(sanitizeDisplayText)
+    .refine((val) => val.length <= 500, {
+        message: "Reason must be at most 500 characters",
+    })
+    .optional();
+
+export const validateStaffNsfwBody = z.object({
+    nsfw: z.boolean(),
+    locked: z.boolean().default(false),
+    reason: staffActionReason,
+});
+
+export const validateStaffReportRemoveMediaBody = z.union([
+    z.object({
+        attachmentId: snowflake("Invalid attachment ID"),
+        reason: staffActionReason,
+    }),
+    z.object({
+        embedIndex: z.number().int().min(0).max(50),
+        embedUrl: z.string().max(4000),
+        reason: staffActionReason,
+    }),
+]);
 
 export const validateStaffReportTakedownBody = z.object({
     reason: z

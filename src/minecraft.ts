@@ -87,14 +87,29 @@ export type MinecraftAdvancementDetails = z.infer<
   typeof minecraftAdvancementDetails
 >;
 
+export const minecraftPrisonDetails = z.object({
+  type: z.enum(["prestige", "rank", "enchant"]),
+  prestige: z.number().int().min(0).max(1_000_000).optional().catch(undefined),
+  rank: z
+    .string()
+    .regex(/^[A-Z]$/)
+    .optional()
+    .catch(undefined),
+  enchant: advancementText(MAX_MINECRAFT_NAME).optional().catch(undefined),
+  level: z.number().int().min(0).max(1_000_000_000).optional().catch(undefined),
+});
+
+export type MinecraftPrisonDetails = z.infer<typeof minecraftPrisonDetails>;
+
 export const minecraftGameEventData = minecraftPlayerData.extend({
-  kind: z.enum(["death", "advancement"]),
+  kind: z.enum(["death", "advancement", "prison"]),
   message: z
     .string()
     .trim()
     .min(1)
     .transform((message) => message.slice(0, MAX_MINECRAFT_EVENT_MESSAGE)),
   advancement: minecraftAdvancementDetails.optional().catch(undefined),
+  prison: minecraftPrisonDetails.optional().catch(undefined),
 });
 
 export const minecraftServerStatusData = z.object({

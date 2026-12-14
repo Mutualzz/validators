@@ -121,6 +121,8 @@ export const validateMeSettingsUpdate = z
     pushMentions: z.boolean().optional(),
     shareActivity: z.boolean().optional(),
     shareRecentActivity: z.boolean().optional(),
+    nsfwEnabled: z.boolean().optional(),
+
     whoCanDm: dmPrivacySchema.optional(),
     profileVisibility: profileVisibilitySchema.optional(),
     extendedSettings: clientPreferencesSchema.optional(),
