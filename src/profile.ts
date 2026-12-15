@@ -8,6 +8,7 @@ import {
   PROFILE_EMBED_KINDS,
   PROFILE_GALLERY_LAYOUTS,
   PROFILE_GALLERY_MAX_IMAGES,
+  PROFILE_IMAGE_MAX_ZOOM,
   MAX_TYPING_TEXT_LENGTH,
   TYPING_EMOJI_ANIMATIONS,
 } from "@mutualzz/types";
@@ -19,6 +20,12 @@ import { sanitizeDisplayText, sanitizeMarkdownText } from "./utils";
 
 const roundPercent = (value: number) =>
   Math.round(Math.min(100, Math.max(0, value)) * 100) / 100;
+
+export const SPOTIFY_TRACK_URL_REGEX =
+  /^https:\/\/open\.spotify\.com\/(?:intl-[a-z]{2}(?:-[a-z]{2,4})?\/)?track\/([A-Za-z0-9]{22})(?:[/?#].*)?$/i;
+
+export const getSpotifyTrackId = (url: string) =>
+  url.trim().match(SPOTIFY_TRACK_URL_REGEX)?.[1] ?? null;
 
 const percent = z
   .number()
@@ -206,6 +213,9 @@ const profileImageBlock = profileBlockBase.extend({
   type: z.literal("image"),
   src: z.string().min(1).max(2048),
   objectFit: z.enum(["cover", "contain"]).optional(),
+  focusX: percent.optional(),
+  focusY: percent.optional(),
+  zoom: z.number().min(1).max(PROFILE_IMAGE_MAX_ZOOM).optional(),
 });
 
 const profileMusicBlock = profileBlockBase.extend({
@@ -216,6 +226,12 @@ const profileMusicBlock = profileBlockBase.extend({
   previewUrl: z.string().max(2048).nullable().optional(),
   trackUrl: z.string().max(2048).nullable().optional(),
   youtubeUrl: z.url().max(2048).nullable().optional(),
+  spotifyUrl: z
+    .string()
+    .max(2048)
+    .regex(SPOTIFY_TRACK_URL_REGEX, "Must be a Spotify track link")
+    .nullable()
+    .optional(),
   audioHash: z
     .string()
     .regex(/^[a-f0-9_]+$/i)
@@ -228,6 +244,7 @@ const profileMusicBlock = profileBlockBase.extend({
       id: z.string().min(1).max(128),
       name: z.string().min(1).max(300),
       artists: z.string().max(300),
+      album: z.string().max(300).nullable().optional(),
       image: z.string().max(2048).nullable().optional(),
       previewUrl: z.string().max(2048).nullable().optional(),
       trackUrl: z.string().max(2048),
@@ -432,6 +449,12 @@ const mobileProfileMusicBlock = mobileProfileBlockBase.extend({
   previewUrl: z.string().max(2048).nullable().optional(),
   trackUrl: z.string().max(2048).nullable().optional(),
   youtubeUrl: z.url().max(2048).nullable().optional(),
+  spotifyUrl: z
+    .string()
+    .max(2048)
+    .regex(SPOTIFY_TRACK_URL_REGEX, "Must be a Spotify track link")
+    .nullable()
+    .optional(),
   audioHash: z
     .string()
     .regex(/^[a-f0-9_]+$/i)
@@ -444,6 +467,7 @@ const mobileProfileMusicBlock = mobileProfileBlockBase.extend({
       id: z.string().min(1).max(128),
       name: z.string().min(1).max(300),
       artists: z.string().max(300),
+      album: z.string().max(300).nullable().optional(),
       image: z.string().max(2048).nullable().optional(),
       previewUrl: z.string().max(2048).nullable().optional(),
       trackUrl: z.string().max(2048),
@@ -620,7 +644,18 @@ export const validateProfileUpdate = z.object({
 
 export const validateProfileMusicSearch = z.object({
   q: z.string().trim().min(1).max(100),
-  limit: z.coerce.number().int().min(1).max(20).optional().default(10),
+  limit: z.coerce.number().int().min(1).max(25).optional().default(20),
+});
+
+export const validateProfileLinkTitle = z.object({
+  url: z.preprocess(
+    (val) => (Array.isArray(val) ? val[0] : val),
+    z.string().trim().min(1).max(2048),
+  ),
+});
+
+export const validateProfileMusicArtistTracks = z.object({
+  artistId: z.string().regex(/^\d{1,20}$/, "Invalid artist"),
 });
 
 export const validateProfileMusicPreview = z.object({
