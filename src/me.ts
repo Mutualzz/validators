@@ -116,6 +116,7 @@ export const validateMeSettingsUpdate = z
     favoriteEmojis: z.array(z.string()).optional(),
     favoriteGifs: z.array(z.string()).optional(),
     favoriteStickers: z.array(z.string()).optional(),
+    favoriteSounds: z.array(z.string()).max(200).optional(),
     pushEnabled: z.boolean().optional(),
     pushDirectMessages: z.boolean().optional(),
     pushMentions: z.boolean().optional(),

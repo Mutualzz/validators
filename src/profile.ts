@@ -439,6 +439,9 @@ const mobileProfileImageBlock = mobileProfileBlockBase.extend({
   src: z.string().min(1).max(2048),
   objectFit: z.enum(["cover", "contain"]).optional(),
   crop: profileImageCrop.nullable().optional(),
+  focusX: percent.optional(),
+  focusY: percent.optional(),
+  zoom: z.number().min(1).max(PROFILE_IMAGE_MAX_ZOOM).optional(),
 });
 
 const mobileProfileMusicBlock = mobileProfileBlockBase.extend({
@@ -484,6 +487,8 @@ const mobileProfileLinksBlock = mobileProfileBlockBase.extend({
 const mobileProfileActivityBlock = mobileProfileBlockBase.extend({
   type: z.literal("activity"),
   showCustomStatus: z.boolean().optional(),
+  showPlaying: z.boolean().optional(),
+  showListening: z.boolean().optional(),
 });
 
 const mobileProfileRolesBlock = mobileProfileBlockBase.extend({
